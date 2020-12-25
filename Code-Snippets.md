@@ -1,15 +1,12 @@
 ### Scan and attack longinactive players
 assuming longinactive players have no defence
 ```python
-fleetcap = 10 - len(empire.fleet())
-while fleetcap < 10:
-    for planet in empire.galaxy(coordinates(1, 1)):
-        if status.inactive in planet.status:
-            empire.send_fleet(mission=mission.attack,
-                              id=empire.id_by_planet_name('MAIN_PLANET'),
-                              where=coordinates(1, 1, planet.position),
-                              ships=[ships.large_transporter(25), ships.cruiser(1)])
-            fleetcap += 1
+for planet in empire.galaxy(coordinates(1, 1)):
+    if status.inactive in planet.status and status.vacation not in planet.status:
+        empire.send_fleet(mission=mission.attack,
+                          id=empire.id_by_planet_name('MAIN_PLANET'),
+                          where=coordinates(1, 1, planet.position),
+                          ships=[ships.large_transporter(25), ships.cruiser(1)])
 ```
 
 ### Send a Probe to Spy other Players
