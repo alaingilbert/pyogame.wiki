@@ -53,7 +53,7 @@ This will catch parsing errors when ogame changes there html and the lib will fa
 The code should express itself without the help of an comment.
 1. To Do Comments should be issues. Create an issue and name it TODO and assign it yourself and track your progress there.
 2. Doc Strings should be documented in the ReadMe.md
-if you have an weird use case you can point it out in an comment
+3. if you have an weird use case you can point it out in an comment
 ## Names
 * dont use generic names like manager, component, data
 * variables can be camelCase or _ separated
