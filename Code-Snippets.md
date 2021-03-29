@@ -30,19 +30,6 @@ for spyreport in empire.spyreports():
     print(spyreport.list)
 ```
 
-### Sell your deuterium on the market by 1M at peace for 1,5M
-```python
-for id in empire.planet_ids():
-    deuterium = empire.resources(id).deuterium
-    offers = int(deuterium / 1000000)
-    for offer in range(offers):
-        if empire.submit_marketplace(resources(deuterium=1000000), 
-                                     resources(crystal=1500000), id):
-            continue
-        else:
-            print('Market offer failed')
-empire.collect_marketplace()
-```
 ### send expeditions
 ```python
 for expedition in range(4):
